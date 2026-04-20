@@ -1,4 +1,4 @@
-package org.example;
+package dao;
 
 import model.Usuario;
 import java.sql.*;
@@ -7,8 +7,7 @@ import java.util.List;
 
 public class UsuarioDAO {
 
-    public void insertarUsuario(Usuario u) {
-        // Asegúrate de que el nombre de la columna 'tipo' sea igual en tu DB (vimos 'tipo_usuario' en tu captura)
+    public void insertarUsuario(model.Usuario u) {
         String sql = "INSERT INTO USUARIO (correo_electronico, contrasena, nombre, fecha_nacimiento, tipo_usuario) VALUES (?, ?, ?, ?, ?)";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -18,14 +17,13 @@ public class UsuarioDAO {
             ps.setDate(4, Date.valueOf(u.getFechaNacimiento()));
             ps.setString(5, u.getTipo());
             ps.executeUpdate();
-            System.out.println("Usuario guardado");
+            System.out.println("✅ Usuario guardado correctamente");
         } catch (SQLException e) {
             System.out.println("Error al guardar: " + e.getMessage());
         }
     }
 
-    public Usuario login(String correo, String pass) {
-        // Usamos SELECT * para que traiga todo en el orden de la tabla
+    public model.Usuario login(String correo, String pass) {
         String sql = "SELECT * FROM USUARIO WHERE correo_electronico = ? AND contrasena = ?";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -34,29 +32,28 @@ public class UsuarioDAO {
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
-                // El ID es el 1, así que empezamos en el 2
-                return new Usuario(
-                        rs.getString(2), // correo_electronico
-                        rs.getString(3), // contrasena
-                        rs.getString(4), // nombre
-                        rs.getDate(5).toLocalDate(), // fecha_nacimiento
-                        rs.getString(6)  // tipo_usuario
+                return new model.Usuario(
+                        rs.getString("correo_electronico"),
+                        rs.getString("contrasena"),
+                        rs.getString("nombre"),
+                        rs.getDate("fecha_nacimiento").toLocalDate(),
+                        rs.getString("tipo_usuario")
                 );
             }
         } catch (Exception e) {
-            System.out.println("Error: " + e.getMessage());
+            System.out.println("Error en login: " + e.getMessage());
         }
         return null;
     }
 
     public List<Usuario> listarTodos() {
-        List<Usuario> lista = new ArrayList<>();
+        List<model.Usuario> lista = new ArrayList<>();
         String sql = "SELECT * FROM USUARIO";
         try (Connection con = DBConnection.getConnection();
              Statement st = con.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
             while (rs.next()) {
-                lista.add(new Usuario(
+                lista.add(new model.Usuario(
                         rs.getString("correo_electronico"),
                         rs.getString("contrasena"),
                         rs.getString("nombre"),
@@ -64,7 +61,9 @@ public class UsuarioDAO {
                         rs.getString("tipo_usuario")
                 ));
             }
-        } catch (SQLException e) { }
+        } catch (SQLException e) {
+            System.out.println("Error en listar usuarios: " + e.getMessage());
+        }
         return lista;
     }
 
@@ -75,6 +74,8 @@ public class UsuarioDAO {
             ps.setString(1, correo);
             ps.executeUpdate();
             System.out.println("🗑️ Usuario eliminado");
-        } catch (SQLException e) { }
+        } catch (SQLException e) {
+            System.out.println("Error al borrar usuario: " + e.getMessage());
+        }
     }
 }

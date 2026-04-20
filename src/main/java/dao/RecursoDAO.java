@@ -1,4 +1,4 @@
-package org.example;
+package dao;
 
 import model.Recurso;
 import java.sql.*;
@@ -7,21 +7,19 @@ import java.util.List;
 
 public class RecursoDAO {
 
-    // Añadir un Recurso
-    public void insertar(String nombre, String desc) {
+    public void insertar(String nombre, String descripcion) {
         String sql = "INSERT INTO RECURSO (nombre_recurso, descripcion) VALUES (?, ?)";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, nombre);
-            ps.setString(2, desc);
+            ps.setString(2, descripcion);
             ps.executeUpdate();
-            System.out.println("✅ Recurso añadido");
-        } catch (Exception e) {
-            System.out.println("Error al añadir recurso");
+            System.out.println("✅ Recurso guardado correctamente");
+        } catch (SQLException e) {
+            System.out.println("Error al añadir recurso: " + e.getMessage());
         }
     }
 
-    // Ver todos los Recursos
     public List<Recurso> listar() {
         List<Recurso> lista = new ArrayList<>();
         String sql = "SELECT * FROM RECURSO";
@@ -29,13 +27,18 @@ public class RecursoDAO {
              Statement st = con.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
             while (rs.next()) {
-                lista.add(new Recurso(rs.getInt(1), rs.getString(2), rs.getString(3)));
+                lista.add(new Recurso(
+                        rs.getInt("id_recurso"),
+                        rs.getString("nombre_recurso"),
+                        rs.getString("descripcion")
+                ));
             }
-        } catch (Exception e) { }
+        } catch (SQLException e) {
+            System.out.println("Error al listar recursos: " + e.getMessage());
+        }
         return lista;
     }
 
-    // Borrar Recursos
     public void borrar(int id) {
         String sql = "DELETE FROM RECURSO WHERE id_recurso = ?";
         try (Connection con = DBConnection.getConnection();
@@ -43,8 +46,8 @@ public class RecursoDAO {
             ps.setInt(1, id);
             ps.executeUpdate();
             System.out.println("🗑️ Recurso eliminado");
-        } catch (Exception e) {
-            System.out.println("No se pudo borrar");
+        } catch (SQLException e) {
+            System.out.println("Error al borrar recurso: " + e.getMessage());
         }
     }
 }
