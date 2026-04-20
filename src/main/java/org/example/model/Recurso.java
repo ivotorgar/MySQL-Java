@@ -1,4 +1,4 @@
-package model;
+package org.example.model;
 
 public class Recurso {
     private int id;
@@ -13,5 +13,5 @@ public class Recurso {
 
     public int getId() { return id; }
     public String getNombre() { return nombre; }
-    public String getDescripcion() { return descripcion; } // <--- Este es el que usa el controller.Main
+    public String getDescripcion() { return descripcion; } // <--- Este es el que usa el org.example.controller.Main
 }

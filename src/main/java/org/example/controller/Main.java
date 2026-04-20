@@ -1,9 +1,9 @@
-package controller;
+package org.example.controller;
 
-import dao.RecursoDAO;
-import dao.UsuarioDAO;
-import model.Recurso;
-import model.Usuario;
+import org.example.dao.RecursoDAO;
+import org.example.dao.UsuarioDAO;
+import org.example.model.Recurso;
+import org.example.model.Usuario;
 
 import java.time.LocalDate;
 import java.util.Scanner;
@@ -27,7 +27,7 @@ public class Main {
 
             // --- SECCIÓN USUARIOS ---
 
-                    // Añadir model.Usuario
+                    // Añadir org.example.model.Usuario
             if (cmd.equals("añadir")) {
                 try {
                     System.out.print("Nombre: ");
@@ -43,7 +43,7 @@ public class Main {
                     System.out.println("Error en los datos o fecha.");
                 }
 
-                // Iniciar Sesion con model.Usuario
+                // Iniciar Sesion con org.example.model.Usuario
             } else if (cmd.equals("iniciar")) {
                 System.out.print("Correo: ");
                 String cor = sc.nextLine();
@@ -59,7 +59,7 @@ public class Main {
                     System.out.println("- " + u.getNombre() + " (" + u.getCorreo() + ")");
                 }
 
-                // Eliminar model.Usuario
+                // Eliminar org.example.model.Usuario
             } else if (cmd.equals("eliminar cuenta")) {
                 System.out.print("Correo a borrar: ");
                 uDao.borrar(sc.nextLine());

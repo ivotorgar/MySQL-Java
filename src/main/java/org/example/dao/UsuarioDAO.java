@@ -1,13 +1,14 @@
-package dao;
+package org.example.dao;
 
-import model.Usuario;
+import org.example.model.Usuario;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class UsuarioDAO {
 
-    public void insertarUsuario(model.Usuario u) {
+    public void insertarUsuario(Usuario u) {
         String sql = "INSERT INTO USUARIO (correo_electronico, contrasena, nombre, fecha_nacimiento, tipo_usuario) VALUES (?, ?, ?, ?, ?)";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -23,7 +24,7 @@ public class UsuarioDAO {
         }
     }
 
-    public model.Usuario login(String correo, String pass) {
+    public Usuario login(String correo, String pass) {
         String sql = "SELECT * FROM USUARIO WHERE correo_electronico = ? AND contrasena = ?";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -32,7 +33,7 @@ public class UsuarioDAO {
             ResultSet rs = ps.executeQuery();
 
             if (rs.next()) {
-                return new model.Usuario(
+                return new Usuario(
                         rs.getString("correo_electronico"),
                         rs.getString("contrasena"),
                         rs.getString("nombre"),
@@ -47,13 +48,13 @@ public class UsuarioDAO {
     }
 
     public List<Usuario> listarTodos() {
-        List<model.Usuario> lista = new ArrayList<>();
+        List<Usuario> lista = new ArrayList<>();
         String sql = "SELECT * FROM USUARIO";
         try (Connection con = DBConnection.getConnection();
              Statement st = con.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
             while (rs.next()) {
-                lista.add(new model.Usuario(
+                lista.add(new Usuario(
                         rs.getString("correo_electronico"),
                         rs.getString("contrasena"),
                         rs.getString("nombre"),
