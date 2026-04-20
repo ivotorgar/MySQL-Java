@@ -1,13 +1,12 @@
 package dao;
 
-import dao.RecursoDAO;
 import model.Recurso;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 class RecursoDAOTest {
     private static RecursoDAO dao;
