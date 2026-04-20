@@ -1,9 +1,9 @@
-package org.example.controller;
+package controller;
 
-import org.example.dao.RecursoDAO;
-import org.example.dao.UsuarioDAO;
-import org.example.model.Recurso;
-import org.example.model.Usuario;
+import dao.RecursoDAO;
+import dao.UsuarioDAO;
+import model.Recurso;
+import model.Usuario;
 
 import java.time.LocalDate;
 import java.util.Scanner;

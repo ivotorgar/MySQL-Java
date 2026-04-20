@@ -1,6 +1,7 @@
-package org.example.dao;
+package dao;
 
-import org.example.model.Recurso;
+import dao.RecursoDAO;
+import model.Recurso;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 

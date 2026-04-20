@@ -1,6 +1,6 @@
-package org.example.dao;
+package dao;
 
-import org.example.model.Recurso;
+import model.Recurso;
 
 import java.sql.*;
 import java.util.ArrayList;
