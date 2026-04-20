@@ -27,7 +27,7 @@ public class Main {
 
             // --- SECCIÓN USUARIOS ---
 
-                    // Añadir org.example.model.Usuario
+                    // Añadir Usuario
             if (cmd.equals("añadir")) {
                 try {
                     System.out.print("Nombre: ");
@@ -43,7 +43,7 @@ public class Main {
                     System.out.println("Error en los datos o fecha.");
                 }
 
-                // Iniciar Sesion con org.example.model.Usuario
+                // Iniciar Sesion
             } else if (cmd.equals("iniciar")) {
                 System.out.print("Correo: ");
                 String cor = sc.nextLine();
@@ -59,7 +59,7 @@ public class Main {
                     System.out.println("- " + u.getNombre() + " (" + u.getCorreo() + ")");
                 }
 
-                // Eliminar org.example.model.Usuario
+                // Eliminar Usuario
             } else if (cmd.equals("eliminar cuenta")) {
                 System.out.print("Correo a borrar: ");
                 uDao.borrar(sc.nextLine());
