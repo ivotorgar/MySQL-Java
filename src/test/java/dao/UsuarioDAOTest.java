@@ -1,6 +1,5 @@
 package dao;
 
-import dao.UsuarioDAO;
 import model.Usuario;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -23,17 +22,17 @@ class UsuarioDAOTest {
 
         // Datos de prueba
         LocalDate fecha = LocalDate.of(2026, 4, 20);
-        Usuario u = new Usuario("test@junit.com", "1234", "JUnit Test", fecha, "Normal");
+        Usuario u = new Usuario("federico@gmail.com", "1234", "Test", fecha, "Normal");
         dao.insertarUsuario(u);
 
         // 2. Probar que existe
-        Usuario recuperado = dao.login("test@junit.com", "1234");
+        Usuario recuperado = dao.login("federico@gmail.com", "1234");
         assertNotNull(recuperado, "El usuario debería haberse guardado");
-        assertEquals("JUnit Test", recuperado.getNombre());
-        dao.borrar("test@junit.com");
+        assertEquals("Test", recuperado.getNombre());
+        dao.borrar("federico@gmail.com");
 
         // 4. Verificar que ya no existe
-        assertNull(dao.login("test@junit.com", "1234"));
+        assertNull(dao.login("federico@gmail.com", "1234"));
     }
 
     @Test
