@@ -54,23 +54,52 @@ class RecursoDAOTest {
         }
         assertFalse(todaviaExiste, "El recurso debe haber sido eliminado");
     }
-
     @Test
     void testListar() {
 
-        dao.insertar("Test Listar", "Descripción temporal");
+        dao.insertar("Monitor Test", "4K Ultra HD");
+        dao.insertar("Teclado Test", "Mecánico RGB");
 
-        // 2. Obtenemos la lista
         List<Recurso> lista = dao.listar();
-        assertNotNull(lista, "La lista no debe ser null");
-        assertFalse(lista.isEmpty(), "La lista debe tener al menos un recurso");
 
-        // 4. Limpieza de BD
+
+        System.out.println("--- LISTADO DE RECURSOS EN TEST ---");
+        lista.forEach(r -> System.out.println("ID: " + r.getId() + " | Nombre: " + r.getNombre()));
+        System.out.println("----------------------------------");
+
+
+        assertNotNull(lista);
+        assertFalse(lista.isEmpty(), "La lista debe tener datos");
+
+
         for (Recurso r : lista) {
-            if (r.getNombre().equals("Test Listar")) {
+            if (r.getNombre().contains("Test")) {
                 dao.borrar(r.getId());
-                break;
             }
         }
     }
+    @Test
+    void testRecursoCompleto() {
+
+        dao.insertar("Proyector Original", "Proyector de sala");
+
+        // BUSCAR POR NOMBRE
+        List<Recurso> resultados = dao.buscarPorNombre("Proyector Original");
+        assertFalse(resultados.isEmpty(), "Debe encontrar el recurso por nombre");
+        Recurso r = resultados.get(0);
+        int idGenerado = r.getId();
+        System.out.println("Encontrado: " + r.getNombre() + " con ID: " + idGenerado);
+
+        // ACTUALIZAR
+        Recurso modificado = new Recurso(idGenerado, "Proyector Modificado", "Nueva descripción");
+        dao.actualizar(modificado);
+
+        List<Recurso> lista = dao.listar();
+        boolean existeModificado = lista.stream().anyMatch(rec -> rec.getNombre().equals("Proyector Modificado"));
+        assertTrue(existeModificado, "El nombre debe haber cambiado en la base de datos");
+        System.out.println(" Modificación verificada");
+
+        dao.borrar(idGenerado);
+    }
+
 }
