@@ -55,7 +55,7 @@ public class Main {
                 }
             }
 
-            // --- SECCIÓN RECURSOS (NUEVO MENÚ NUMERADO) ---
+            // --- SECCIÓN RECURSOS  ---
             else if (cmd.equals("recursos")) {
                 boolean volver = false;
                 while (!volver) {
