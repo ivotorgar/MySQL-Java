@@ -7,9 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RecursoDAO {
-
     public void insertar(String nombre, String descripcion) {
-        String sql = "INSERT INTO RECURSO (nombre_recurso, descripcion) VALUES (?, ?)";
+        String sql = "INSERT INTO recurso (nombre, descripcion) VALUES (?, ?)";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, nombre);
@@ -23,14 +22,14 @@ public class RecursoDAO {
 
     public List<Recurso> listar() {
         List<Recurso> lista = new ArrayList<>();
-        String sql = "SELECT * FROM RECURSO";
+        String sql = "SELECT id_recurso, nombre, descripcion FROM recurso";
         try (Connection con = DBConnection.getConnection();
              Statement st = con.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
             while (rs.next()) {
                 lista.add(new Recurso(
                         rs.getInt("id_recurso"),
-                        rs.getString("nombre_recurso"),
+                        rs.getString("nombre"),
                         rs.getString("descripcion")
                 ));
             }
@@ -41,7 +40,7 @@ public class RecursoDAO {
     }
 
     public void borrar(int id) {
-        String sql = "DELETE FROM RECURSO WHERE id_recurso = ?";
+        String sql = "DELETE FROM recurso WHERE id_recurso = ?";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
