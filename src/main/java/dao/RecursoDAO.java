@@ -50,4 +50,40 @@ public class RecursoDAO {
             System.out.println("Error al borrar recurso: " + e.getMessage());
         }
     }
+
+    public void actualizar(Recurso r) {
+        String sql = "UPDATE recurso SET nombre = ?, descripcion = ? WHERE id_recurso = ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, r.getNombre());
+            ps.setString(2, r.getDescripcion());
+            ps.setInt(3, r.getId());
+            ps.executeUpdate();
+            System.out.println("✅ Recurso modificado correctamente");
+        } catch (SQLException e) {
+            System.out.println("Error al modificar recurso: " + e.getMessage());
+        }
+    }
+
+    public List<Recurso> buscarPorNombre(String nombre) {
+        List<Recurso> lista = new ArrayList<>();
+        String sql = "SELECT * FROM recurso WHERE nombre LIKE ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, "%" + nombre + "%");
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(new Recurso(
+                            rs.getInt("id_recurso"),
+                            rs.getString("nombre"),
+                            rs.getString("descripcion")
+                    ));
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al buscar recurso: " + e.getMessage());
+        }
+        return lista;
+    }
+
 }
