@@ -27,7 +27,7 @@ class UsuarioDAOTest {
 
         // 2. Probar que existe
         Usuario recuperado = dao.login("federico@gmail.com", "1234");
-        assertNotNull(recuperado, "El usuario debería haberse guardado");
+        assertNotNull(recuperado, "El usuario debería estar guardado");
         assertEquals("Test", recuperado.getNombre());
         dao.borrar("federico@gmail.com");
 
@@ -39,6 +39,6 @@ class UsuarioDAOTest {
     void testListar() {
         List<Usuario> lista = dao.listarTodos();
         assertNotNull(lista);
-        assertFalse(lista.isEmpty(), "La lista debería tener al menos un usuario");
+        assertFalse(lista.isEmpty(), "La lista debere tener al menos un usuario");
     }
 }

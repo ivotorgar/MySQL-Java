@@ -14,7 +14,7 @@ public class Main {
         UsuarioDAO uDao = new UsuarioDAO();
         RecursoDAO rDao = new RecursoDAO();
 
-        System.out.println("=== SISTEMA DE RESERVAS (Comandos básicos) ===");
+        System.out.println("=== SISTEMA DE RESERVAS ===");
         System.out.println("USUARIOS: añadir, iniciar, ver usuarios, eliminar cuenta");
         System.out.println("RECURSOS: añadir recurso, ver recursos, borrar recurso");
         System.out.println("OTROS: salir");
