@@ -2,8 +2,10 @@ package controller;
 
 import dao.RecursoDAO;
 import dao.UsuarioDAO;
+import model.Administrador; // Nuevo import
 import model.Recurso;
 import model.Usuario;
+import model.UsuarioNormal; // Nuevo import
 
 import java.time.LocalDate;
 import java.util.List;
@@ -32,26 +34,59 @@ public class Main {
 
                 if (subCmd.equals("añadir")) {
                     try {
-                        System.out.print("Nombre: "); String nom = sc.nextLine();
-                        System.out.print("Correo: "); String cor = sc.nextLine();
-                        System.out.print("Pass: "); String ps = sc.nextLine();
+                        System.out.print("Nombre: ");
+                        String nom = sc.nextLine();
+                        System.out.print("Correo: ");
+                        String cor = sc.nextLine();
+                        System.out.print("Pass: ");
+                        String ps = sc.nextLine();
                         System.out.print("Fecha (AAAA-MM-DD): ");
                         LocalDate fec = LocalDate.parse(sc.nextLine());
-                        uDao.insertarUsuario(new Usuario(cor, ps, nom, fec, "Normal"));
-                    } catch (Exception e) { System.out.println("Error en los datos."); }
+
+                        System.out.println("Tipo de usuario: 1. Administrador | 2. Normal");
+                        System.out.print("> ");
+                        String tipoOp = sc.nextLine();
+
+                        if (tipoOp.equals("1")) {
+                            System.out.print("Teléfono de Guardia: ");
+                            String telG = sc.nextLine();
+                            uDao.insertarAdministrador(new Administrador(cor, ps, nom, fec, telG));
+                        } else {
+                            System.out.print("Dirección: ");
+                            String dir = sc.nextLine();
+                            System.out.print("Teléfono Móvil: ");
+                            String telM = sc.nextLine();
+                            System.out.print("Ruta de Fotografía: ");
+                            String foto = sc.nextLine();
+                            uDao.insertarUsuarioNormal(new UsuarioNormal(cor, ps, nom, fec, dir, telM, foto));
+                        }
+                    } catch (Exception e) {
+                        System.out.println("Error en los datos ingresados.");
+                    }
 
                 } else if (subCmd.equals("iniciar")) {
-                    System.out.print("Correo: "); String cor = sc.nextLine();
-                    System.out.print("Pass: "); String ps = sc.nextLine();
+                    System.out.print("Correo: ");
+                    String cor = sc.nextLine();
+                    System.out.print("Pass: ");
+                    String ps = sc.nextLine();
                     Usuario u = uDao.login(cor, ps);
-                    if (u != null) System.out.println("✅ Bienvenido " + u.getNombre());
-                    else System.out.println("Datos incorrectos.");
+                    if (u != null) {
+                        System.out.println("✅ Bienvenido " + u.getNombre() + " (" + u.getTipo() + ")");
+                    } else {
+                        System.out.println("Datos incorrectos.");
+                    }
 
                 } else if (subCmd.equals("ver usuarios")) {
-                    for (Usuario u : uDao.listarTodos()) System.out.println("- " + u.getNombre());
+                    List<Usuario> listaU = uDao.listarTodos();
+                    if (listaU.isEmpty()) System.out.println("No hay usuarios registrados.");
+                    for (Usuario u : listaU) {
+                        System.out.println("- " + u.getNombre() + " [" + u.getCorreo() + "] Tipo: " + u.getTipo());
+                    }
 
                 } else if (subCmd.equals("eliminar cuenta")) {
-                    System.out.print("Correo a borrar: "); uDao.borrar(sc.nextLine());
+                    System.out.print("Correo a borrar: ");
+                    String correoABorrar = sc.nextLine();
+                    uDao.borrar(correoABorrar);
                 }
             }
 
@@ -68,35 +103,42 @@ public class Main {
                     System.out.println("0 - Salir");
 
                     System.out.print("Seleccione opción: ");
-
                     String opcion = sc.nextLine();
 
                     switch (opcion) {
-                        case "1": // Alta
-                            System.out.print("Nombre recurso: "); String n = sc.nextLine();
-                            System.out.print("Descripción: "); String d = sc.nextLine();
+                        case "1":
+                            System.out.print("Nombre recurso: ");
+                            String n = sc.nextLine();
+                            System.out.print("Descripción: ");
+                            String d = sc.nextLine();
                             rDao.insertar(n, d);
                             break;
 
-                        case "2": // Baja
+                        case "2":
                             try {
                                 System.out.print("ID a borrar: ");
                                 int idBaja = Integer.parseInt(sc.nextLine());
                                 rDao.borrar(idBaja);
-                            } catch (Exception e) { System.out.println("ID no válido."); }
+                            } catch (Exception e) {
+                                System.out.println("ID no válido.");
+                            }
                             break;
 
-                        case "3": // Modificar
+                        case "3":
                             try {
                                 System.out.print("ID del recurso a modificar: ");
                                 int idMod = Integer.parseInt(sc.nextLine());
-                                System.out.print("Nuevo nombre: "); String nuevoN = sc.nextLine();
-                                System.out.print("Nueva descripción: "); String nuevaD = sc.nextLine();
+                                System.out.print("Nuevo nombre: ");
+                                String nuevoN = sc.nextLine();
+                                System.out.print("Nueva descripción: ");
+                                String nuevaD = sc.nextLine();
                                 rDao.actualizar(new Recurso(idMod, nuevoN, nuevaD));
-                            } catch (Exception e) { System.out.println("Error al modificar."); }
+                            } catch (Exception e) {
+                                System.out.println("Error al modificar.");
+                            }
                             break;
 
-                        case "4": // Listar
+                        case "4":
                             List<Recurso> lista = rDao.listar();
                             if (lista.isEmpty()) System.out.println("No hay recursos.");
                             else {
@@ -106,13 +148,14 @@ public class Main {
                             }
                             break;
 
-                        case "5": // Buscar
+                        case "5":
                             System.out.print("Nombre a buscar: ");
                             String busqueda = sc.nextLine();
                             List<Recurso> resultados = rDao.buscarPorNombre(busqueda);
                             if (resultados.isEmpty()) System.out.println("No se encontraron coincidencias.");
                             else {
-                                for (Recurso r : resultados) System.out.println("ID: " + r.getId() + " | " + r.getNombre());
+                                for (Recurso r : resultados)
+                                    System.out.println("ID: " + r.getId() + " | " + r.getNombre());
                             }
                             break;
 
