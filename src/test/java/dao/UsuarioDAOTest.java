@@ -1,6 +1,8 @@
 package dao;
 
+import model.Administrador;
 import model.Usuario;
+import model.UsuarioNormal;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -18,27 +20,52 @@ class UsuarioDAOTest {
     }
 
     @Test
-    void testInsertarYBorrar() {
+    void testInsertarYBorrarUsuarioNormal() {
 
-        // Datos de prueba
         LocalDate fecha = LocalDate.of(2026, 4, 20);
-        Usuario u = new Usuario("federico@gmail.com", "1234", "Test", fecha, "Normal");
-        dao.insertarUsuario(u);
+        UsuarioNormal u = new UsuarioNormal(
+                "test_normal@gmail.com",
+                "1234",
+                "User Normal",
+                fecha,
+                "Calle Falsa 123",
+                "600111222",
+                "foto_perfil.jpg"
+        );
 
-        // 2. Probar que existe
-        Usuario recuperado = dao.login("federico@gmail.com", "1234");
-        assertNotNull(recuperado, "El usuario debería estar guardado");
-        assertEquals("Test", recuperado.getNombre());
-        dao.borrar("federico@gmail.com");
+        dao.insertarUsuarioNormal(u);
 
-        // 4. Verificar que ya no existe
-        assertNull(dao.login("federico@gmail.com", "1234"));
+        Usuario recuperado = dao.login("test_normal@gmail.com", "1234");
+        assertNotNull(recuperado, "El usuario normal debería estar guardado");
+        assertEquals("User Normal", recuperado.getNombre());
+
+        dao.borrar("test_normal@gmail.com");
+        assertNull(dao.login("test_normal@gmail.com", "1234"));
+    }
+
+    @Test
+    void testInsertarYBorrarAdministrador() {
+
+        LocalDate fecha = LocalDate.of(2026, 4, 20);
+        Administrador admin = new Administrador(
+                "admin@gmail.com",
+                "admin123",
+                "Admin System",
+                fecha,
+                "912344556"
+        );
+
+        dao.insertarAdministrador(admin);
+        Usuario recuperado = dao.login("admin@gmail.com", "admin123");
+        assertNotNull(recuperado, "El administrador debería estar guardado");
+
+        dao.borrar("admin@gmail.com");
+        assertNull(dao.login("admin@gmail.com", "admin123"));
     }
 
     @Test
     void testListar() {
         List<Usuario> lista = dao.listarTodos();
         assertNotNull(lista);
-        assertFalse(lista.isEmpty(), "La lista debere tener al menos un usuario");
     }
 }

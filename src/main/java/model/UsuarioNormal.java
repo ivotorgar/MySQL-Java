@@ -13,4 +13,16 @@ public class UsuarioNormal extends Usuario {
         this.telefonoMovil = telefonoMovil;
         this.fotografia = fotografia;
     }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public String getTelefonoMovil() {
+        return telefonoMovil;
+    }
+
+    public String getFotografia() {
+        return fotografia;
+    }
 }
