@@ -22,5 +22,12 @@ public class Usuario {
     public String getPass() { return contrasena; }
     public String getNombre() { return nombre; }
     public LocalDate getFechaNacimiento() { return fechaNacimiento; }
-    public String getTipo() { return tipo; }
+
+    public String getTipoUsuario() {
+        return tipo;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
 }
