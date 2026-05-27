@@ -58,7 +58,6 @@ public class UsuarioController {
                     break;
 
                 case -1:
-                    // Error de formato ya gestionado por la vista
                     break;
 
                 default:

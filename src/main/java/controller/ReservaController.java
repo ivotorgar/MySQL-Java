@@ -6,23 +6,34 @@ import model.Reserva;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Controlador de Reservas.
+ */
+
 public class ReservaController {
+    // Inyección de dependencias: El controlador instancia la Vista y el DAO
+    // para delegarles las tareas específicas que a cada uno le corresponden.
     private ReservaView view = new ReservaView();
     private ReservaDAO reservaDAO = new ReservaDAO();
+
+    /**
+     * Gestiona el menú de reservas.
+     */
 
     public void iniciar() {
         int opcion = -1;
 
         while (opcion != 0) {
+            // La vista muestra el menú y el controlador captura la decisión.
             opcion = view.mostrarMenuReservas();
 
             switch (opcion) {
-                case 1: // Listar todas las reservas
-                    List<Reserva> lista = reservaDAO.listarTodos(); // Cambia al nombre de tu método si es 'listar'
+                case 1: // Acción: Listar
+                    List<Reserva> lista = reservaDAO.listarTodos();
                     view.mostrarListaReservas(lista);
                     break;
 
-                case 2: { // Bloque de registro de reserva
+                case 2: { // Acción: Registro (Insertar)
                     String email = view.pedirEmailUsuario();
                     int idRecurso = view.pedirIdRecurso();
                     int idHorario = view.pedirIdHorario();
@@ -36,11 +47,12 @@ public class ReservaController {
                     break;
                 }
 
-                case 3: // Borrar / Anular reserva
+                case 3: // Acción: Borrar
                     int idBorrar = view.pedirIdReserva();
-                    int idRecursoValidar = view.pedirIdRecurso(); // Pide el ID del recurso
+                    int idRecursoValidar = view.pedirIdRecurso();
 
-                    reservaDAO.borrar(idBorrar, idRecursoValidar); // 🔥 Pasamos los 2 argumentos que espera
+                    // Llamada al DAO para ejecutar la sentencia DELETE en MySQL.
+                    reservaDAO.borrar(idBorrar, idRecursoValidar);
                     view.mostrarMensaje("✅ Operación de borrado procesada.");
                     break;
 
