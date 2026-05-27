@@ -5,9 +5,19 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * DAO de DisponibleEn.
+ * Gestiona la tabla intermedia que vincula los Recursos con sus Horarios permitidos.
+ * Permite definir qué recursos están disponibles en qué franjas horarias.
+ */
+
 public class DisponibleEnDAO {
 
-    // 1. Insertar
+    /**
+     * Inserta una nueva relación.
+     * solo requiere los IDs de las dos tablas que conecta.
+     */
+
     public void insertar(DisponibleEn de) {
         String sql = "INSERT INTO DISPONIBLEEN (id_recurso, id_horario) VALUES (?, ?)";
         try (Connection con = DBConnection.getConnection();
@@ -21,7 +31,11 @@ public class DisponibleEnDAO {
         }
     }
 
-    // 2. Borrar
+    /**
+     * Elimina una relación específica.
+     * Utiliza una clave primaria para identificar la fila única.
+     */
+
     public void borrar(int idRecurso, int idHorario) {
         String sql = "DELETE FROM DISPONIBLEEN WHERE id_recurso = ? AND id_horario = ?";
         try (Connection con = DBConnection.getConnection();
@@ -39,7 +53,10 @@ public class DisponibleEnDAO {
         }
     }
 
-    // 3. Listar
+    /**
+     * Lista todas las relaciones existentes.
+     */
+
     public List<DisponibleEn> listarTodos() {
         List<DisponibleEn> lista = new ArrayList<>();
         String sql = "SELECT * FROM DISPONIBLEEN";

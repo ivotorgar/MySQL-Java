@@ -5,9 +5,17 @@ import dao.HorarioDAO;
 import model.horario;
 import java.util.List;
 
+/**
+ * Controlador de Horarios.
+ */
+
 public class HorarioController {
     private HorarioView view = new HorarioView();
     private HorarioDAO horarioDAO = new HorarioDAO();
+
+    /**
+     * Inicia el bucle de control para la gestión de horarios.
+     */
 
     public void iniciar() {
         int opcion = -1;
@@ -16,19 +24,22 @@ public class HorarioController {
             opcion = view.mostrarMenuHorarios();
 
             switch (opcion) {
-                case 1: // Listar
-                    List<horario> lista = horarioDAO.listarTodos(); // Asegúrate de que se llama así en tu DAO
+                case 1: // Acción: Listar
+                    // Recupera la lista completa de la BD y la envía a la vista.
+                    List<horario> lista = horarioDAO.listarTodos();
                     view.mostrarListaHorarios(lista);
                     break;
 
-                case 2: // Insertar
+                case 2: // Acción: Insertar
+                    // Nota: Aquí se integrarían los métodos de la vista para pedir horaInicio,
                     System.out.println("\n--- ALTA DE HORARIO ---");
-                    view.mostrarMensaje("⚡ (Nota: Puedes implementar la lectura de datos de turnos/horas aquí si tu HorarioDAO lo requiere)");
+                    view.mostrarMensaje("Nota: Implementa la lectura de datos aquí usando view.pedirDatosHorario()");
                     break;
 
-                case 3: // Borrar
+                case 3: // Acción: Borrar
+                    // Recoge el ID de la vista y delega la ejecución del DELETE al DAO.
                     int idBorrar = view.pedirIdHorario();
-                    horarioDAO.borrar(idBorrar); // Ajusta al nombre de tu método de borrado
+                    horarioDAO.borrar(idBorrar);
                     break;
 
                 case 0:
@@ -36,7 +47,7 @@ public class HorarioController {
                     break;
 
                 default:
-                    if (opcion != -1) view.mostrarMensaje("❌ Opción no válida.");
+                    if (opcion != -1) view.mostrarMensaje("Opción no válida.");
                     break;
             }
         }

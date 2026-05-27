@@ -19,7 +19,7 @@ public class HorarioView {
         System.out.print("Selecciona una opción: ");
 
         if (!sc.hasNextInt()) {
-            System.out.println("❌ Debes introducir un número válido.");
+            System.out.println("Debes introducir un número válido.");
             sc.nextLine();
             return -1;
         }
