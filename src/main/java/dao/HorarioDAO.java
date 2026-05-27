@@ -18,7 +18,7 @@ public class HorarioDAO {
             ps.executeUpdate();
             System.out.println("✅ Horario asignado correctamente al recurso.");
         } catch (SQLException e) {
-            System.out.println("❌ Error al añadir horario: " + e.getMessage());
+            System.out.println("Error al añadir horario: " + e.getMessage());
         }
     }
 
@@ -31,10 +31,10 @@ public class HorarioDAO {
             if (filas > 0) {
                 System.out.println("🗑️ Horario eliminado correctamente.");
             } else {
-                System.out.println("⚠️ No se encontró ningún horario con ese ID.");
+                System.out.println("⚠No se encontró ningún horario con ese ID.");
             }
         } catch (SQLException e) {
-            System.out.println("❌ Error al borrar horario: " + e.getMessage());
+            System.out.println(" Error al borrar horario: " + e.getMessage());
         }
     }
 
@@ -49,7 +49,7 @@ public class HorarioDAO {
             ps.executeUpdate();
             System.out.println("✅ Horario modificado correctamente.");
         } catch (SQLException e) {
-            System.out.println("❌ Error al modificar horario: " + e.getMessage());
+            System.out.println("Error al modificar horario: " + e.getMessage());
         }
     }
 
@@ -69,7 +69,7 @@ public class HorarioDAO {
                 ));
             }
         } catch (SQLException e) {
-            System.out.println("❌ Error al listar horarios: " + e.getMessage());
+            System.out.println("Error al listar horarios: " + e.getMessage());
         }
         return lista;
     }
@@ -92,7 +92,7 @@ public class HorarioDAO {
                 }
             }
         } catch (SQLException e) {
-            System.out.println("❌ Error al buscar horarios del recurso: " + e.getMessage());
+            System.out.println(" Error al buscar horarios del recurso: " + e.getMessage());
         }
         return lista;
     }

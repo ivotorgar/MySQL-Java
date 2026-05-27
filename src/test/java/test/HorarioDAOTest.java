@@ -23,17 +23,16 @@ public class HorarioDAOTest {
     public void setUp() throws Exception {
         horarioDAO = new HorarioDAO();
 
-        // Limpieza de tablas antes de cada test para que no se alteren entre sí
         try (Connection con = DBConnection.getConnection();
              Statement st = con.createStatement()) {
 
-            // Desactivamos restricciones momentáneamente para limpiar en orden seguro
+            // Desactivamos restricciones momentáneamente
             st.executeUpdate("SET FOREIGN_KEY_CHECKS = 0");
             st.executeUpdate("DELETE FROM disponibleen");
             st.executeUpdate("DELETE FROM horario");
             st.executeUpdate("DELETE FROM recurso");
 
-            // Insertamos el recurso obligatorio para cumplir la clave foránea (id_recurso)
+            // Insertamos el recurso obligatorio para cumplir la clave foránea
             st.executeUpdate("INSERT INTO recurso (id_recurso, nombre) VALUES (" + ID_RECURSO_PRUEBA + ", 'Aula de Pruebas')");
             st.executeUpdate("SET FOREIGN_KEY_CHECKS = 1");
         }
@@ -71,7 +70,7 @@ public class HorarioDAOTest {
         horarioDAO.insertar(ID_RECURSO_PRUEBA, "Martes", Time.valueOf("16:00:00"), Time.valueOf("18:00:00"));
         horarioDAO.insertar(ID_RECURSO_PRUEBA, "Miércoles", Time.valueOf("19:00:00"), Time.valueOf("21:00:00"));
 
-        // Probamos tu método buscarPorRecurso
+        // Probamos método buscarPorRecurso
         List<horario> lista = horarioDAO.buscarPorRecurso(ID_RECURSO_PRUEBA);
 
         assertEquals(2, lista.size(), "El recurso debería devolver sus 2 horarios asignados.");
@@ -83,17 +82,14 @@ public class HorarioDAOTest {
     @Order(3)
     @DisplayName("3. Debería actualizar un horario existente")
     public void testActualizarHorario() {
-        // 1. Insertamos un horario base
+
         horarioDAO.insertar(ID_RECURSO_PRUEBA, "Jueves", Time.valueOf("09:00:00"), Time.valueOf("11:00:00"));
 
-        // 2. Lo listamos para recuperar el 'id_horario' autoincremental que ha generado MariaDB
         List<horario> listaOriginal = horarioDAO.listarTodos();
         horario horarioGuardado = listaOriginal.get(0);
 
-        // 3. Creamos el objeto con tu constructor 'public horario(id, idRecurso, diaSemana, horaInicio, horaFin)'
-        // Cambiamos el día a Viernes y las horas
         horario horarioModificado = new horario(
-                horarioGuardado.getId(), // Pasamos el ID real que recuperamos
+                horarioGuardado.getId(),
                 ID_RECURSO_PRUEBA,
                 "Viernes",
                 Time.valueOf("10:00:00"),
@@ -116,14 +112,13 @@ public class HorarioDAOTest {
     @Order(4)
     @DisplayName("4. Debería eliminar un horario por su ID")
     public void testBorrarHorario() {
-        // Insertamos un horario provisional
+        // Insertamos un horario
         horarioDAO.insertar(ID_RECURSO_PRUEBA, "Viernes", Time.valueOf("15:00:00"), Time.valueOf("17:00:00"));
 
-        // Lo recuperamos para conocer su ID autoincremental
         List<horario> listaAntes = horarioDAO.listarTodos();
         horario horarioABorrar = listaAntes.get(0);
 
-        // Probamos tu método borrar con el id extraído
+        // Probamos método borrar
         horarioDAO.borrar(horarioABorrar.getId());
 
         // Verificamos que la tabla vuelve a estar vacía
