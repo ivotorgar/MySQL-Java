@@ -32,6 +32,11 @@ public class Reserva {
         this.observaciones = observaciones;
     }
 
+    public Reserva(String email, int idRecurso, int idHorario, LocalDate fecha) {
+        this.idRecurso = idRecurso;
+        this.fecha = fecha;
+    }
+
     // Getters y Setters
     public int getIdRecurso() { return idRecurso; }
     public void setIdRecurso(int idRecurso) { this.idRecurso = idRecurso; }
