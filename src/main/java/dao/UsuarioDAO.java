@@ -13,30 +13,44 @@ public class UsuarioDAO {
 
     public void insertarAdministrador(Administrador a) {
         String sqlUser = "INSERT INTO usuario (correo_electronico, contrasena, nombre, fecha_nacimiento, tipo_usuario) VALUES (?, ?, ?, ?, 'Administrador')";
-        String sqlAdmin = "INSERT INTO administrador (correo_usuario, telefono_guardia) VALUES (?, ?)";
-
+        String sqlAdmin = "INSERT INTO administrador (id_usuario, telefono_guardia) VALUES (?, ?)";
         try (Connection con = DBConnection.getConnection()) {
             con.setAutoCommit(false);
 
-            try (PreparedStatement ps1 = con.prepareStatement(sqlUser);
+            // 1. Añadimos 'Statement.RETURN_GENERATED_KEYS' al ps1 para poder pedirle el ID que genere la BD
+            try (PreparedStatement ps1 = con.prepareStatement(sqlUser, java.sql.Statement.RETURN_GENERATED_KEYS);
                  PreparedStatement ps2 = con.prepareStatement(sqlAdmin)) {
 
+                // Insertamos los datos del usuario base
                 ps1.setString(1, a.getCorreo());
                 ps1.setString(2, a.getPass());
                 ps1.setString(3, a.getNombre());
                 ps1.setDate(4, Date.valueOf(a.getFechaNacimiento()));
                 ps1.executeUpdate();
 
+                // 2. RECUPERAMOS EL ID NUMÉRICO GENERADO
+                int idUsuarioGenerado = -1;
+                try (java.sql.ResultSet rs = ps1.getGeneratedKeys()) {
+                    if (rs.next()) {
+                        idUsuarioGenerado = rs.getInt(1); // Guardamos el número de ID
+                    }
+                }
 
-                ps2.setString(1, a.getCorreo());
+                if (idUsuarioGenerado == -1) {
+                    throw new java.sql.SQLException("Error: No se pudo obtener el ID del usuario insertado.");
+                }
+
+                // 3. INSERTAMOS EN ADMINISTRADOR USANDO EL ID NUMÉRICO
+                ps2.setInt(1, idUsuarioGenerado); // <-- ¡Cambiado a setInt con el ID real!
                 ps2.setString(2, a.getTelefonoGuardia());
                 ps2.executeUpdate();
 
                 con.commit();
                 System.out.println("✅ Administrador guardado correctamente");
-            } catch (SQLException e) {
-                con.rollback();
-                System.out.println(" Error al guardar administrador: " + e.getMessage());
+
+            } catch (java.sql.SQLException e) {
+                con.rollback(); // Buenísima práctica por si algo falla en el proceso
+                System.out.println("❌ Error al guardar: " + e.getMessage());
             }
         } catch (SQLException e) { e.printStackTrace(); }
     }

@@ -1,5 +1,6 @@
-package dao;
+package test;
 
+import dao.UsuarioDAO;
 import model.Administrador;
 import model.Usuario;
 import model.UsuarioNormal;

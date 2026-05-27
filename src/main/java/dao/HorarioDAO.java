@@ -1,0 +1,99 @@
+package dao;
+
+import model.horario;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class HorarioDAO {
+
+    public void insertar(int idRecurso, String diaSemana, java.sql.Time horaInicio, java.sql.Time horaFin) {
+        String sql = "INSERT INTO horario (id_recurso, dia_semana, hora_inicio, hora_fin) VALUES (?, ?, ?, ?)";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idRecurso);
+            ps.setString(2, diaSemana);
+            ps.setTime(3, horaInicio);
+            ps.setTime(4, horaFin);
+            ps.executeUpdate();
+            System.out.println("✅ Horario asignado correctamente al recurso.");
+        } catch (SQLException e) {
+            System.out.println("❌ Error al añadir horario: " + e.getMessage());
+        }
+    }
+
+    public void borrar(int idHorario) {
+        String sql = "DELETE FROM horario WHERE id_horario = ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idHorario);
+            int filas = ps.executeUpdate();
+            if (filas > 0) {
+                System.out.println("🗑️ Horario eliminado correctamente.");
+            } else {
+                System.out.println("⚠️ No se encontró ningún horario con ese ID.");
+            }
+        } catch (SQLException e) {
+            System.out.println("❌ Error al borrar horario: " + e.getMessage());
+        }
+    }
+
+    public void actualizar(horario h) {
+        String sql = "UPDATE horario SET dia_semana = ?, hora_inicio = ?, hora_fin = ? WHERE id_horario = ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, h.getDiaSemana());
+            ps.setTime(2, h.getHoraInicio());
+            ps.setTime(3, h.getHoraFin());
+            ps.setInt(4, h.getId());
+            ps.executeUpdate();
+            System.out.println("✅ Horario modificado correctamente.");
+        } catch (SQLException e) {
+            System.out.println("❌ Error al modificar horario: " + e.getMessage());
+        }
+    }
+
+    public List<horario> listarTodos() {
+        List<horario> lista = new ArrayList<>();
+        String sql = "SELECT * FROM horario";
+        try (Connection con = DBConnection.getConnection();
+             Statement st = con.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+            while (rs.next()) {
+                lista.add(new horario(
+                        rs.getInt("id_horario"),
+                        rs.getInt("id_recurso"),
+                        rs.getString("dia_semana"),
+                        rs.getTime("hora_inicio"),
+                        rs.getTime("hora_fin")
+                ));
+            }
+        } catch (SQLException e) {
+            System.out.println("❌ Error al listar horarios: " + e.getMessage());
+        }
+        return lista;
+    }
+
+    public List<horario> buscarPorRecurso(int idRecurso) {
+        List<horario> lista = new ArrayList<>();
+        String sql = "SELECT * FROM horario WHERE id_recurso = ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idRecurso);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(new horario(
+                            rs.getInt("id_horario"),
+                            rs.getInt("id_recurso"),
+                            rs.getString("dia_semana"),
+                            rs.getTime("hora_inicio"),
+                            rs.getTime("hora_fin")
+                    ));
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("❌ Error al buscar horarios del recurso: " + e.getMessage());
+        }
+        return lista;
+    }
+}
