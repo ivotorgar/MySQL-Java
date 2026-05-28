@@ -41,15 +41,17 @@ public class HorarioDAO {
         String sql = "DELETE FROM horario WHERE id_horario = ?";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setInt(1, idHorario);
             int filas = ps.executeUpdate();
+
             if (filas > 0) {
-                System.out.println("🗑️ Horario eliminado correctamente.");
+                System.out.println("✅ Horario eliminado correctamente.");
             } else {
-                System.out.println("⚠No se encontró ningún horario con ese ID.");
+                System.out.println("⚠️ No se encontró ningún horario con el ID: " + idHorario);
             }
         } catch (SQLException e) {
-            System.out.println(" Error al borrar horario: " + e.getMessage());
+            System.out.println("Error al borrar: " + e.getMessage());
         }
     }
 
@@ -122,5 +124,26 @@ public class HorarioDAO {
             System.out.println(" Error al buscar horarios del recurso: " + e.getMessage());
         }
         return lista;
+    }
+
+    public horario buscarPorId(int id) {
+        String sql = "SELECT * FROM horario WHERE id_horario = ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return new horario(
+                        rs.getInt("id_horario"),
+                        rs.getInt("id_recurso"),
+                        rs.getString("dia_semana"),
+                        rs.getTime("hora_inicio"),
+                        rs.getTime("hora_fin")
+                );
+            }
+        } catch (SQLException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        return null;
     }
 }

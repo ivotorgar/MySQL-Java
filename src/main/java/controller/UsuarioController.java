@@ -32,7 +32,6 @@ public class UsuarioController {
                     // La vista nos devuelve un objeto Usuario, pero puede ser Administrador o UsuarioNormal
                     Usuario nuevoUsuario = view.pedirDatosNuevoUsuario();
 
-                    // Aplicamos 'instanceof' para determinar el tipo real y delegar al método DAO correspondiente
                     if (nuevoUsuario instanceof Administrador) {
                         usuarioDAO.insertarAdministrador((Administrador) nuevoUsuario);
                     } else if (nuevoUsuario instanceof UsuarioNormal) {

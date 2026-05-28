@@ -98,6 +98,11 @@ public class ReservaView {
         return id;
     }
 
+    public String pedirIdUsuario() {
+        System.out.print("Introduce el ID o Email del usuario: ");
+        return sc.next();
+    }
+
     /**
      * Gestión de fechas:
      */

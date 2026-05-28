@@ -48,6 +48,15 @@ public class RecursoView {
         }
     }
 
+    public int pedirIdRecurso() {
+        System.out.print("Introduce el ID del recurso: ");
+        while (!sc.hasNextInt()) {
+            System.out.print("Por favor, introduce un número válido: ");
+            sc.next();
+        }
+        return sc.nextInt();
+    }
+
     // Pedir datos del nuevo recurso
     public Recurso pedirDatosNuevoRecurso() {
         System.out.println("\n--- ALTA DE NUEVO RECURSO ---");
@@ -62,4 +71,5 @@ public class RecursoView {
     public void mostrarMensaje(String mensaje) {
         System.out.println(mensaje);
     }
+
 }

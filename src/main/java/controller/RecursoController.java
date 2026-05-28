@@ -37,6 +37,10 @@ public class RecursoController {
                     view.mostrarMensaje("✅ Recurso registrado con éxito.");
                     break;
 
+                case 3:
+                    int idBorrar = view.pedirIdRecurso();
+                    recursoDAO.borrar(idBorrar);
+                    break;
                 case 0:
                     view.mostrarMensaje("⬅️ Volviendo al Menú Principal...");
                     break;

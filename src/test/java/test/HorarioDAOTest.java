@@ -37,7 +37,7 @@ public class HorarioDAOTest {
              Statement st = con.createStatement()) {
 
             // Limpieza y preparación del entorno de prueba.
-            st.executeUpdate("SET FOREIGN_KEY_CHECKS = 0"); // Ignorar llaves foráneas para poder borrar
+            st.executeUpdate("SET FOREIGN_KEY_CHECKS = 0");
             st.executeUpdate("DELETE FROM disponibleen");
             st.executeUpdate("DELETE FROM horario");
             st.executeUpdate("DELETE FROM recurso");

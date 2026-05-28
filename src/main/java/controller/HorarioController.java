@@ -30,12 +30,22 @@ public class HorarioController {
                     view.mostrarListaHorarios(lista);
                     break;
 
-                case 2: // Acción: Insertar
-                    // Nota: Aquí se integrarían los métodos de la vista para pedir horaInicio,
-                    System.out.println("\n--- ALTA DE HORARIO ---");
-                    view.mostrarMensaje("Nota: Implementa la lectura de datos aquí usando view.pedirDatosHorario()");
-                    break;
+                case 2: // Insertar
+                    String[] datos = view.pedirDatosHorario();
+                    try {
+                        int idRecurso = Integer.parseInt(datos[0].trim());
 
+                        java.sql.Time hInicio = java.sql.Time.valueOf(datos[2].trim());
+                        java.sql.Time hFin = java.sql.Time.valueOf(datos[3].trim());
+
+                        horarioDAO.insertar(idRecurso, datos[1], hInicio, hFin);
+                        view.mostrarMensaje("✅ Horario registrado con éxito.");
+                    } catch (NumberFormatException e) {
+                        view.mostrarMensaje("Error: El ID debe ser un número.");
+                    } catch (IllegalArgumentException e) {
+                        view.mostrarMensaje("Error: Formato de hora inválido. Asegúrate de usar HH:MM:SS (ej: 12:00:00).");
+                    }
+                    break;
                 case 3: // Acción: Borrar
                     // Recoge el ID de la vista y delega la ejecución del DELETE al DAO.
                     int idBorrar = view.pedirIdHorario();

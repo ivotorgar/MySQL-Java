@@ -139,6 +139,21 @@ public class UsuarioDAO {
         return lista;
     }
 
+    public int obtenerIdPorEmail(String email) {
+        String sql = "SELECT id_usuario FROM USUARIONORMAL WHERE email = ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, email);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("id_usuario");
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al buscar usuario: " + e.getMessage());
+        }
+        return -1;
+    }
+
     /**
      * Borra un usuario eliminando primero sus registros dependientes
      * en tablas hijas para evitar errores de restricción de clave foránea.
@@ -178,7 +193,7 @@ public class UsuarioDAO {
 
             } catch (SQLException e) {
                 con.rollback();
-                System.out.println("❌ Error al borrar el usuario: " + e.getMessage());
+                System.out.println("Error al borrar el usuario: " + e.getMessage());
             }
         } catch (SQLException e) {
             e.printStackTrace();
