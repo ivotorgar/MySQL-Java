@@ -139,15 +139,49 @@ public class UsuarioDAO {
         return lista;
     }
 
+    /**
+     * Borra un usuario eliminando primero sus registros dependientes
+     * en tablas hijas para evitar errores de restricción de clave foránea.
+     */
+
     public void borrar(String correo) {
-        String sql = "DELETE FROM usuario WHERE correo_electronico = ?";
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, correo);
-            ps.executeUpdate();
-            System.out.println("🗑️ Usuario y sus datos asociados eliminados");
+        // SQL para borrar de las tablas hijas primero
+        String sqlHijaNormal = "DELETE FROM USUARIONORMAL WHERE id_usuario = (SELECT id_usuario FROM usuario WHERE correo_electronico = ?)";
+        String sqlHijaAdmin = "DELETE FROM administrador WHERE id_usuario = (SELECT id_usuario FROM usuario WHERE correo_electronico = ?)";
+        // SQL para borrar el usuario padre
+        String sqlPadre = "DELETE FROM usuario WHERE correo_electronico = ?";
+
+        try (Connection con = DBConnection.getConnection()) {
+            con.setAutoCommit(false); // Iniciamos transacción
+
+            try (PreparedStatement ps1 = con.prepareStatement(sqlHijaNormal);
+                 PreparedStatement ps2 = con.prepareStatement(sqlHijaAdmin);
+                 PreparedStatement ps3 = con.prepareStatement(sqlPadre)) {
+
+                // 1. Borramos de las posibles tablas hijas
+                ps1.setString(1, correo);
+                ps1.executeUpdate();
+
+                ps2.setString(1, correo);
+                ps2.executeUpdate();
+
+                // 2. Borramos el usuario padre
+                ps3.setString(1, correo);
+                int filas = ps3.executeUpdate();
+
+                if (filas > 0) {
+                    con.commit();
+                    System.out.println("Usuario y todos sus perfiles asociados eliminados correctamente.");
+                } else {
+                    System.out.println("No se encontró ningún usuario con ese correo.");
+                }
+
+            } catch (SQLException e) {
+                con.rollback();
+                System.out.println("❌ Error al borrar el usuario: " + e.getMessage());
+            }
         } catch (SQLException e) {
-            System.out.println("Error al borrar usuario: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 }
