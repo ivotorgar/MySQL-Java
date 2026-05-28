@@ -5,7 +5,18 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * DAO de Horarios.
+ * Proporciona los métodos necesarios para persistir y recuperar información de la tabla 'horario'.
+ * Sigue el patrón DAO para trasladar la lógica a la base de datos.
+ */
+
 public class HorarioDAO {
+
+    /**
+     * Inserta un nuevo registro de horario.
+     * Utiliza parámetros (?) para garantizar la seguridad de la consulta SQL.
+     */
 
     public void insertar(int idRecurso, String diaSemana, java.sql.Time horaInicio, java.sql.Time horaFin) {
         String sql = "INSERT INTO horario (id_recurso, dia_semana, hora_inicio, hora_fin) VALUES (?, ?, ?, ?)";
@@ -21,6 +32,10 @@ public class HorarioDAO {
             System.out.println("Error al añadir horario: " + e.getMessage());
         }
     }
+
+    /**
+     * Elimina un horario mediante su clave primaria.
+     */
 
     public void borrar(int idHorario) {
         String sql = "DELETE FROM horario WHERE id_horario = ?";
@@ -38,6 +53,10 @@ public class HorarioDAO {
         }
     }
 
+    /**
+     * Actualiza los datos de un horario existente.
+     */
+
     public void actualizar(horario h) {
         String sql = "UPDATE horario SET dia_semana = ?, hora_inicio = ?, hora_fin = ? WHERE id_horario = ?";
         try (Connection con = DBConnection.getConnection();
@@ -52,6 +71,10 @@ public class HorarioDAO {
             System.out.println("Error al modificar horario: " + e.getMessage());
         }
     }
+
+    /**
+     * Recupera todos los horarios registrados en el sistema.
+     */
 
     public List<horario> listarTodos() {
         List<horario> lista = new ArrayList<>();
@@ -73,6 +96,10 @@ public class HorarioDAO {
         }
         return lista;
     }
+
+    /**
+     * Filtra los horarios asociados a un recurso específico.
+     */
 
     public List<horario> buscarPorRecurso(int idRecurso) {
         List<horario> lista = new ArrayList<>();

@@ -3,66 +3,72 @@ package dao;
 import model.Administrador;
 import model.Usuario;
 import model.UsuarioNormal;
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * DAO de Usuarios.
+ */
+
 public class UsuarioDAO {
 
+    /**
+     * Inserta un Administrador en dos tablas distintas.
+     * Utiliza 'AutoCommit(false)' para asegurar que si falla el segundo insert,
+     * se deshaga el primero (rollback).
+     */
 
     public void insertarAdministrador(Administrador a) {
         String sqlUser = "INSERT INTO usuario (correo_electronico, contrasena, nombre, fecha_nacimiento, tipo_usuario) VALUES (?, ?, ?, ?, 'Administrador')";
         String sqlAdmin = "INSERT INTO administrador (id_usuario, telefono_guardia) VALUES (?, ?)";
-        try (Connection con = DBConnection.getConnection()) {
-            con.setAutoCommit(false);
 
-            // 1. Añadimos 'Statement.RETURN_GENERATED_KEYS' al ps1 para poder pedirle el ID que genere la BD
-            try (PreparedStatement ps1 = con.prepareStatement(sqlUser, java.sql.Statement.RETURN_GENERATED_KEYS);
+        try (Connection con = DBConnection.getConnection()) {
+            con.setAutoCommit(false); // Inicia la transacción
+
+            try (PreparedStatement ps1 = con.prepareStatement(sqlUser, Statement.RETURN_GENERATED_KEYS);
                  PreparedStatement ps2 = con.prepareStatement(sqlAdmin)) {
 
-                // Insertamos los datos del usuario base
+                // 1. Insertamos el usuario base
                 ps1.setString(1, a.getCorreo());
                 ps1.setString(2, a.getPass());
                 ps1.setString(3, a.getNombre());
                 ps1.setDate(4, Date.valueOf(a.getFechaNacimiento()));
                 ps1.executeUpdate();
 
-                // 2. RECUPERAMOS EL ID NUMÉRICO GENERADO
-                int idUsuarioGenerado = -1;
-                try (java.sql.ResultSet rs = ps1.getGeneratedKeys()) {
+                // 2. Recuperamos el ID autogenerado por la base de datos
+                try (ResultSet rs = ps1.getGeneratedKeys()) {
                     if (rs.next()) {
-                        idUsuarioGenerado = rs.getInt(1); // Guardamos el número de ID
+                        int idUsuarioGenerado = rs.getInt(1);
+
+                        // 3. Insertamos el perfil de administrador ligado al nuevo ID
+                        ps2.setInt(1, idUsuarioGenerado);
+                        ps2.setString(2, a.getTelefonoGuardia());
+                        ps2.executeUpdate();
                     }
                 }
 
-                if (idUsuarioGenerado == -1) {
-                    throw new java.sql.SQLException("Error: No se pudo obtener el ID del usuario insertado.");
-                }
-
-                // 3. INSERTAMOS EN ADMINISTRADOR USANDO EL ID NUMÉRICO
-                ps2.setInt(1, idUsuarioGenerado); // <-- ¡Cambiado a setInt con el ID real!
-                ps2.setString(2, a.getTelefonoGuardia());
-                ps2.executeUpdate();
-
-                con.commit();
+                con.commit(); // Si todo sale bien, confirmamos los cambios
                 System.out.println("✅ Administrador guardado correctamente");
 
-            } catch (java.sql.SQLException e) {
-                con.rollback(); // Buenísima práctica por si algo falla en el proceso
+            } catch (SQLException e) {
+                con.rollback(); // Si algo falla, revertimos toda la operación
                 System.out.println("❌ Error al guardar: " + e.getMessage());
             }
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
+    /**
+     * Inserta un usuario normal. Al igual que con el admin, gestiona la consistencia
+     * entre la tabla usuario y la tabla perfil_usuario.
+     */
 
     public void insertarUsuarioNormal(UsuarioNormal u) {
         String sqlUser = "INSERT INTO usuario (correo_electronico, contrasena, nombre, fecha_nacimiento, tipo_usuario) VALUES (?, ?, ?, ?, 'Normal')";
         String sqlPerfil = "INSERT INTO perfil_usuario (correo_usuario, direccion, telefono_movil, fotografia) VALUES (?, ?, ?, ?)";
 
         try (Connection con = DBConnection.getConnection()) {
-            con.setAutoCommit(false);
-
+            con.setAutoCommit(false); // Control de transacciones
             try (PreparedStatement ps1 = con.prepareStatement(sqlUser);
                  PreparedStatement ps2 = con.prepareStatement(sqlPerfil)) {
 
@@ -87,6 +93,8 @@ public class UsuarioDAO {
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
+    // Método de Login
+
     public Usuario login(String correo, String pass) {
         String sql = "SELECT * FROM usuario WHERE correo_electronico = ? AND contrasena = ?";
         try (Connection con = DBConnection.getConnection();
@@ -101,7 +109,7 @@ public class UsuarioDAO {
                         rs.getString("contrasena"),
                         rs.getString("nombre"),
                         rs.getDate("fecha_nacimiento").toLocalDate(),
-                        rs.getString("tipo_usuario") // Columna ENUM
+                        rs.getString("tipo_usuario")
                 );
             }
         } catch (Exception e) {

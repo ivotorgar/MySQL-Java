@@ -1,4 +1,5 @@
 package model;
+
 import java.time.LocalDate;
 
 public class Administrador extends Usuario {
@@ -11,5 +12,10 @@ public class Administrador extends Usuario {
 
     public String getTelefonoGuardia() {
         return telefonoGuardia;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " [Teléfono de Guardia: " + telefonoGuardia + "]";
     }
 }

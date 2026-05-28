@@ -30,4 +30,13 @@ public class Usuario {
     public String getTipo() {
         return tipo;
     }
+
+    @Override
+    public String toString() {
+        return "Usuario [" +
+                "Nombre: " + nombre +
+                " | Correo: " + correo +
+                " | Tipo: " + tipo +
+                "]";
+    }
 }

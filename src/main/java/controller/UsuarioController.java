@@ -7,6 +7,10 @@ import model.Usuario;
 import model.UsuarioNormal;
 import java.util.List;
 
+/**
+ * Controlador de Usuarios.
+ */
+
 public class UsuarioController {
     private UsuarioView view = new UsuarioView();
     private UsuarioDAO usuarioDAO = new UsuarioDAO();
@@ -18,13 +22,17 @@ public class UsuarioController {
             opcion = view.mostrarMenuUsuarios();
 
             switch (opcion) {
-                case 1: // Listar
+                case 1: // Acción: Listar
+                    // Obtenemos la lista de usuarios
                     List<Usuario> lista = usuarioDAO.listarTodos();
                     view.mostrarLista(lista);
                     break;
 
-                case 2: // Insertar especializado
+                case 2: // Acción: Insertar
+                    // La vista nos devuelve un objeto Usuario, pero puede ser Administrador o UsuarioNormal
                     Usuario nuevoUsuario = view.pedirDatosNuevoUsuario();
+
+                    // Aplicamos 'instanceof' para determinar el tipo real y delegar al método DAO correspondiente
                     if (nuevoUsuario instanceof Administrador) {
                         usuarioDAO.insertarAdministrador((Administrador) nuevoUsuario);
                     } else if (nuevoUsuario instanceof UsuarioNormal) {
@@ -32,7 +40,7 @@ public class UsuarioController {
                     }
                     break;
 
-                case 3: // Eliminar
+                case 3: // Acción: Eliminar
                     String correo = view.pedirCorreo();
                     if (view.confirmarAccion("¿Está seguro de que desea eliminar este usuario y todo su perfil?")) {
                         usuarioDAO.borrar(correo);
@@ -41,7 +49,7 @@ public class UsuarioController {
                     }
                     break;
 
-                case 4: // Login
+                case 4: // Acción: Login (Autenticación)
                     String emailLogin = view.pedirCorreo();
                     String passLogin = view.pedirPassword();
                     Usuario u = usuarioDAO.login(emailLogin, passLogin);
@@ -49,7 +57,7 @@ public class UsuarioController {
                     if (u != null) {
                         view.mostrarMensaje("¡Bienvenido, " + u.getNombre() + "! Tipo: " + u.getTipoUsuario());
                     } else {
-                        view.mostrarMensaje("❌ Credenciales incorrectas.");
+                        view.mostrarMensaje("Credenciales incorrectas.");
                     }
                     break;
 
@@ -57,11 +65,8 @@ public class UsuarioController {
                     view.mostrarMensaje("⬅️ Volviendo al Menú Principal...");
                     break;
 
-                case -1:
-                    break;
-
                 default:
-                    view.mostrarMensaje("❌ Opción no válida. Inténtalo de nuevo.");
+                    if (opcion != -1) view.mostrarMensaje("Opción no válida. Inténtalo de nuevo.");
                     break;
             }
         }
