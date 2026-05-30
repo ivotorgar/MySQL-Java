@@ -53,7 +53,6 @@ public class ReservaDAO {
         }
     }
 
-    // Añade este método en ReservaDAO.java
     public int obtenerSiguienteId() {
         String sql = "SELECT MAX(id_reserva_local) FROM reserva";
         try (Connection con = DBConnection.getConnection();
