@@ -87,7 +87,6 @@ public class UsuarioView {
         }
     }
 
-    // Métodos auxiliares de captura segura:
     public String pedirCorreo() {
         System.out.print("Introduzca el correo electrónico: ");
         return sc.nextLine();

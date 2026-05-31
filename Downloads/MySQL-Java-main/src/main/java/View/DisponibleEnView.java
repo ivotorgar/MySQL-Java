@@ -30,7 +30,7 @@ public class DisponibleEnView {
 
         // Validación básica: la entrada tiene que ser obligatoriamente un número para evitar errores de ejecución.
         if (!sc.hasNextInt()) {
-            System.out.println("❌ Debes introducir un número válido.");
+            System.out.println("Debes introducir un número válido.");
             sc.nextLine();
             return -1;
         }

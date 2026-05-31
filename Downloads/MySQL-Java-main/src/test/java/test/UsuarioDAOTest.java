@@ -42,7 +42,7 @@ class UsuarioDAOTest {
 
         dao.insertarUsuarioNormal(u);
 
-        // Verificamos el login (Autenticación)
+        // Verificamos el login
         Usuario recuperado = dao.login("test_normal@gmail.com", "1234");
         assertNotNull(recuperado, "El usuario normal debería estar guardado.");
         assertEquals("User Normal", recuperado.getNombre());

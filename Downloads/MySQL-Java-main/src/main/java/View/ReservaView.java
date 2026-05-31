@@ -53,7 +53,7 @@ public class ReservaView {
     public int pedirIdRecurso() {
         System.out.print("Introduce el ID del recurso a reservar: ");
         while (!sc.hasNextInt()) {
-            System.out.print("⚠️ Introduce un ID numérico válido: ");
+            System.out.print("Introduce un ID numérico válido: ");
             sc.next();
         }
         int id = sc.nextInt();
@@ -64,7 +64,7 @@ public class ReservaView {
     public int pedirIdReserva() {
         System.out.print("Introduce el ID de la reserva a anular: ");
         while (!sc.hasNextInt()) {
-            System.out.print("⚠️ Introduce un ID numérico válido: ");
+            System.out.print("Introduce un ID numérico válido: ");
             sc.next();
         }
         int id = sc.nextInt();
@@ -74,7 +74,7 @@ public class ReservaView {
 
     public int pedirFranjaHoraria(List<horario> horarios) {
         if (horarios.isEmpty()) {
-            System.out.println("❌ No hay horarios disponibles.");
+            System.out.println("No hay horarios disponibles.");
             return -1;
         }
 
@@ -95,7 +95,7 @@ public class ReservaView {
         } else {
             sc.nextLine();
         }
-        System.out.println("❌ Opción no válida.");
+        System.out.println("Opción no válida.");
         return -1;
     }
 
@@ -112,7 +112,7 @@ public class ReservaView {
             try {
                 return LocalDate.parse(entrada, formatter);
             } catch (DateTimeParseException e) {
-                System.out.println("❌ Formato incorrecto. Usa el formato dd/mm/aaaa.");
+                System.out.println("Formato incorrecto. Usa el formato dd/mm/aaaa.");
             }
         }
     }

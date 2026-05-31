@@ -23,7 +23,7 @@ public class RecursoDAO {
             ps.setString(2, descripcion);
             ps.executeUpdate();
 
-            System.out.println("✅ Recurso registrado con éxito.");
+            System.out.println("Recurso registrado con éxito.");
 
         } catch (SQLException e) {
             System.out.println("Error al añadir recurso: " + e.getMessage());
@@ -57,7 +57,7 @@ public class RecursoDAO {
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
             ps.executeUpdate();
-            System.out.println("🗑️ Recurso eliminado");
+            System.out.println("Recurso eliminado");
         } catch (SQLException e) {
             System.out.println("Error al borrar recurso: " + e.getMessage());
         }
@@ -72,7 +72,7 @@ public class RecursoDAO {
             ps.setString(2, r.getDescripcion());
             ps.setInt(3, r.getId());
             ps.executeUpdate();
-            System.out.println("✅ Recurso modificado correctamente");
+            System.out.println("Recurso modificado correctamente");
         } catch (SQLException e) {
             System.out.println("Error al modificar recurso: " + e.getMessage());
         }
@@ -84,7 +84,7 @@ public class RecursoDAO {
         String sql = "SELECT * FROM recurso WHERE nombre LIKE ?";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, "%" + nombre + "%"); // Los '%' permiten coincidencias parciales
+            ps.setString(1, "%" + nombre + "%");
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     lista.add(new Recurso(

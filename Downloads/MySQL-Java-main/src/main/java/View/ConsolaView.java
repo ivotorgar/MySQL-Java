@@ -41,6 +41,6 @@ public class ConsolaView {
     }
 
     public void mostrarOpcionNoValida() {
-        System.out.println("❌ Opción no válida. Inténtalo de nuevo.");
+        System.out.println("Opción no válida. Inténtalo de nuevo.");
     }
 }

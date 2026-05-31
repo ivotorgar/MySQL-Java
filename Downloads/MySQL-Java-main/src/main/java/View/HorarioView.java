@@ -52,7 +52,7 @@ public class HorarioView {
     public int pedirIdHorario() {
         System.out.print("Introduce el ID del horario: ");
         while (!sc.hasNextInt()) {
-            System.out.print("⚠️ Introduce un ID numérico: ");
+            System.out.print("Introduce un ID numérico: ");
             sc.next();
         }
         int id = sc.nextInt();

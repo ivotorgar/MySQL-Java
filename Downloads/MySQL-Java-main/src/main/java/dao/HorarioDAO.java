@@ -35,7 +35,7 @@ public class HorarioDAO {
             ps.setTime(4, horaFin);
 
             ps.executeUpdate();
-            System.out.println("✅ Horario registrado correctamente.");
+            System.out.println("Horario registrado correctamente.");
 
         } catch (SQLException e) {
             System.out.println("Error al añadir horario: " + e.getMessage());
@@ -55,9 +55,9 @@ public class HorarioDAO {
             int filas = ps.executeUpdate();
 
             if (filas > 0) {
-                System.out.println("✅ Horario eliminado correctamente.");
+                System.out.println("Horario eliminado correctamente.");
             } else {
-                System.out.println("⚠️ No se encontró ningún horario con el ID: " + idHorario);
+                System.out.println("No se encontró ningún horario con el ID: " + idHorario);
             }
         } catch (SQLException e) {
             System.out.println("Error al borrar: " + e.getMessage());
@@ -77,7 +77,7 @@ public class HorarioDAO {
             ps.setTime(3, h.getHoraFin());
             ps.setInt(4, h.getId());
             ps.executeUpdate();
-            System.out.println("✅ Horario modificado correctamente.");
+            System.out.println("Horario modificado correctamente.");
         } catch (SQLException e) {
             System.out.println("Error al modificar horario: " + e.getMessage());
         }

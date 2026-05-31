@@ -39,7 +39,7 @@ public class HorarioController {
 
                         // Pasamos null como primer argumento (el ID del recurso)
                         horarioDAO.insertar(null, dia, hInicio, hFin);
-                        view.mostrarMensaje("✅ Horario registrado con éxito.");
+                        view.mostrarMensaje("Horario registrado con éxito.");
                     } catch (IllegalArgumentException e) {
                         view.mostrarMensaje("Error: Formato de hora inválido (HH:MM:SS).");
                     }
@@ -51,7 +51,7 @@ public class HorarioController {
                     break;
 
                 case 0:
-                    view.mostrarMensaje("⬅️ Volviendo al Menú Principal...");
+                    view.mostrarMensaje("⬅Volviendo al Menú Principal...");
                     break;
 
                 default:

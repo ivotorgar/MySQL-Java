@@ -59,7 +59,7 @@ public class HorarioDAOTest {
 
         List<horario> lista = horarioDAO.listarTodos();
 
-        // Verificamos que el DAO devuelva lo que esperamos
+
         assertEquals(1, lista.size(), "Debería haber 1 horario en la base de datos.");
         horario h = lista.get(0);
 

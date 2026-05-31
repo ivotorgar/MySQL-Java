@@ -26,9 +26,8 @@ public class RecursoView {
         System.out.println("========================================");
         System.out.print("Selecciona una opción: ");
 
-        // Validación de entrada
         if (!sc.hasNextInt()) {
-            System.out.println("❌ Debes introducir un número válido.");
+            System.out.println("Debes introducir un número válido.");
             sc.nextLine();
             return -1;
         }
@@ -38,7 +37,6 @@ public class RecursoView {
     }
 
 
-     // Muestra los recursos Listados
     public void mostrarListaRecursos(List<Recurso> lista) {
         System.out.println("\n--- LISTADO DE RECURSOS DEL SISTEMA ---");
         if (lista.isEmpty()) {
@@ -57,7 +55,6 @@ public class RecursoView {
         return sc.nextInt();
     }
 
-    // Pedir datos del nuevo recurso
     public Recurso pedirDatosNuevoRecurso() {
         System.out.println("\n--- ALTA DE NUEVO RECURSO ---");
         System.out.print("Nombre del recurso (ej: Aula 204, Portátil HP): ");

@@ -24,7 +24,7 @@ public class UsuarioDAO {
         String sqlAdmin = "INSERT INTO administrador (id_usuario, telefono_guardia) VALUES (?, ?)";
 
         try (Connection con = DBConnection.getConnection()) {
-            con.setAutoCommit(false); // Inicia la transacción
+            con.setAutoCommit(false);
 
             try (PreparedStatement ps1 = con.prepareStatement(sqlUser, Statement.RETURN_GENERATED_KEYS);
                  PreparedStatement ps2 = con.prepareStatement(sqlAdmin)) {
@@ -48,19 +48,18 @@ public class UsuarioDAO {
                     }
                 }
 
-                con.commit(); // Si todo sale bien, confirmamos los cambios
-                System.out.println("✅ Administrador guardado correctamente");
+                con.commit();
+                System.out.println("Administrador guardado correctamente");
 
             } catch (SQLException e) {
                 con.rollback(); // Si algo falla, revertimos toda la operación
-                System.out.println("❌ Error al guardar: " + e.getMessage());
+                System.out.println("Error al guardar: " + e.getMessage());
             }
         } catch (SQLException e) { e.printStackTrace(); }
     }
 
     /**
-     * Inserta un usuario normal. Al igual que con el admin, gestiona la consistencia
-     * entre la tabla usuario y la tabla perfil_usuario.
+     * Inserta un usuario normal.
      */
 
     public void insertarUsuarioNormal(UsuarioNormal u) {
@@ -70,7 +69,6 @@ public class UsuarioDAO {
         try (Connection con = DBConnection.getConnection()) {
             con.setAutoCommit(false);
 
-            // Usamos RETURN_GENERATED_KEYS para capturar el ID
             try (PreparedStatement ps1 = con.prepareStatement(sqlUser, Statement.RETURN_GENERATED_KEYS);
                  PreparedStatement ps2 = con.prepareStatement(sqlNormal)) {
 
@@ -84,7 +82,6 @@ public class UsuarioDAO {
                     if (rs.next()) {
                         int nuevoId = rs.getInt(1);
 
-                        // Insertamos en USUARIONORMAL usando el ID generado
                         ps2.setInt(1, nuevoId);
                         ps2.setString(2, u.getCorreo());
                         ps2.executeUpdate();
@@ -92,10 +89,10 @@ public class UsuarioDAO {
                 }
 
                 con.commit();
-                System.out.println("✅ Usuario Normal registrado correctamente en ambas tablas.");
+                System.out.println("Usuario Normal registrado correctamente en ambas tablas.");
             } catch (SQLException e) {
                 con.rollback();
-                System.out.println("❌ Error al guardar usuario normal: " + e.getMessage());
+                System.out.println("Error al guardar usuario normal: " + e.getMessage());
             }
         } catch (SQLException e) { e.printStackTrace(); }
     }
@@ -147,7 +144,6 @@ public class UsuarioDAO {
     }
 
     public int obtenerIdPorEmail(String email) {
-        // Es vital que busque en la tabla que la FK de la reserva exige
         String sql = "SELECT id_usuario FROM USUARIONORMAL WHERE email = ?";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -168,27 +164,23 @@ public class UsuarioDAO {
      */
 
     public void borrar(String correo) {
-        // SQL para borrar de las tablas hijas primero
         String sqlHijaNormal = "DELETE FROM USUARIONORMAL WHERE id_usuario = (SELECT id_usuario FROM usuario WHERE correo_electronico = ?)";
         String sqlHijaAdmin = "DELETE FROM administrador WHERE id_usuario = (SELECT id_usuario FROM usuario WHERE correo_electronico = ?)";
-        // SQL para borrar el usuario padre
         String sqlPadre = "DELETE FROM usuario WHERE correo_electronico = ?";
 
         try (Connection con = DBConnection.getConnection()) {
-            con.setAutoCommit(false); // Iniciamos transacción
+            con.setAutoCommit(false);
 
             try (PreparedStatement ps1 = con.prepareStatement(sqlHijaNormal);
                  PreparedStatement ps2 = con.prepareStatement(sqlHijaAdmin);
                  PreparedStatement ps3 = con.prepareStatement(sqlPadre)) {
 
-                // 1. Borramos de las posibles tablas hijas
                 ps1.setString(1, correo);
                 ps1.executeUpdate();
 
                 ps2.setString(1, correo);
                 ps2.executeUpdate();
 
-                // 2. Borramos el usuario padre
                 ps3.setString(1, correo);
                 int filas = ps3.executeUpdate();
 

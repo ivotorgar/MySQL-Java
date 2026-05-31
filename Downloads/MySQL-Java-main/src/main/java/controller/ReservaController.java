@@ -52,7 +52,7 @@ public class ReservaController {
                                     h.getHoraInicio(), h.getHoraFin(), null, 1, motivo, "Sin observaciones");
 
                             if (reservaDAO.insertar(nuevaReserva)) {
-                                view.mostrarMensaje("✅ Reserva realizada con éxito.");
+                                view.mostrarMensaje("Reserva realizada con éxito.");
                             }
                         }
                     }
@@ -66,10 +66,10 @@ public class ReservaController {
                 }
 
                 case 0:
-                    view.mostrarMensaje("⬅️ Volviendo al Menú Principal...");
+                    view.mostrarMensaje("Volviendo al Menú Principal...");
                     break;
                 default:
-                    view.mostrarMensaje("❌ Opción no válida.");
+                    view.mostrarMensaje("Opción no válida.");
                     break;
                 }
             }

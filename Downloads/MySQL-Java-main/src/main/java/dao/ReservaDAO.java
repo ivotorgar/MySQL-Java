@@ -30,7 +30,7 @@ public class ReservaDAO {
             ps.setString(9, r.getObservaciones());
 
             ps.executeUpdate();
-            System.out.println("✅ Reserva guardada con éxito (Reserva #" + nuevoId + ").");
+            System.out.println("Reserva guardada con éxito (Reserva #" + nuevoId + ").");
             return true;
         } catch (SQLException e) {
             System.out.println("Error al insertar: " + e.getMessage());
@@ -46,8 +46,8 @@ public class ReservaDAO {
             ps.setInt(1, idRecurso);
             ps.setInt(2, idReservaLocal);
             int filas = ps.executeUpdate();
-            if (filas > 0) System.out.println("🗑️ Reserva eliminada.");
-            else System.out.println("⚠️ No se encontró la reserva.");
+            if (filas > 0) System.out.println("Reserva eliminada.");
+            else System.out.println("No se encontró la reserva.");
         } catch (SQLException e) {
             System.out.println("Error al borrar: " + e.getMessage());
         }
@@ -64,7 +64,7 @@ public class ReservaDAO {
         } catch (SQLException e) {
             System.out.println("Error al obtener ID: " + e.getMessage());
         }
-        return 1; // Si no hay reservas, empieza por 1
+        return 1;
     }
 
     public List<Reserva> listarTodos() {

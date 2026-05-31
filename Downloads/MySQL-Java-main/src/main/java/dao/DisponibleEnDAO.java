@@ -46,7 +46,7 @@ public class DisponibleEnDAO {
             ps.setInt(2, idHorario);
             int filas = ps.executeUpdate();
             if (filas > 0) {
-                System.out.println("🗑️ Disponibilidad eliminada correctamente.");
+                System.out.println("Disponibilidad eliminada correctamente.");
             } else {
                 System.out.println("No se encontró la vinculación especificada.");
             }
@@ -81,7 +81,6 @@ public class DisponibleEnDAO {
     }
 
     public void vincularSiNoExiste(int idRecurso, int idHorario) {
-        // Usamos INSERT IGNORE para que si ya existe la relación, no haga nada y no dé error
         String sql = "INSERT IGNORE INTO DISPONIBLEEN (id_recurso, id_horario) VALUES (?, ?)";
 
         try (Connection con = DBConnection.getConnection();

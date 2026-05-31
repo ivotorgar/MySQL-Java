@@ -34,7 +34,7 @@ public class RecursoController {
                 case 2: // Acción: Insertar
                     Recurso nuevo = view.pedirDatosNuevoRecurso();
                     recursoDAO.insertar(nuevo.getNombre(), nuevo.getDescripcion());
-                    view.mostrarMensaje("✅ Recurso registrado con éxito.");
+                    view.mostrarMensaje("Recurso registrado con éxito.");
                     break;
 
                 case 3:
@@ -42,14 +42,14 @@ public class RecursoController {
                     recursoDAO.borrar(idBorrar);
                     break;
                 case 0:
-                    view.mostrarMensaje("⬅️ Volviendo al Menú Principal...");
+                    view.mostrarMensaje("Volviendo al Menú Principal...");
                     break;
 
                 case -1:
                     break;
 
                 default:
-                    view.mostrarMensaje("❌ Opción no válida. Inténtalo de nuevo.");
+                    view.mostrarMensaje("Opción no válida. Inténtalo de nuevo.");
                     break;
             }
         }

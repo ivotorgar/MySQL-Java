@@ -32,7 +32,7 @@ public class DisponibleEnController {
                     DisponibleEn nuevaAsignacion = new DisponibleEn(idRecurso, idHorario);
 
                     disponibleEnDAO.insertar(nuevaAsignacion);
-                    view.mostrarMensaje("✅ Asignación guardada manualmente.");
+                    view.mostrarMensaje("Asignación guardada manualmente.");
                     break;
                 }
 
@@ -40,17 +40,17 @@ public class DisponibleEnController {
                     int idRecurso = view.pedirIdRecurso();
                     int idHorario = view.pedirIdHorario();
                     disponibleEnDAO.borrar(idRecurso, idHorario);
-                    view.mostrarMensaje("✅ Registro eliminado correctamente.");
+                    view.mostrarMensaje("Registro eliminado correctamente.");
                     break;
                 }
 
                 case 0: {
-                    view.mostrarMensaje("⬅️ Volviendo al Menú Principal...");
+                    view.mostrarMensaje("Volviendo al Menú Principal...");
                     break;
                 }
 
                 default: {
-                    if (opcion != -1) view.mostrarMensaje("❌ Opción no válida.");
+                    if (opcion != -1) view.mostrarMensaje("Opción no válida.");
                     break;
                 }
             }
