@@ -58,12 +58,17 @@ public class ReservaController {
                     }
                     break;
                 }
-                case 3: {
-                    int idBorrar = view.pedirIdReserva();
-                    int idRecursoValidar = view.pedirIdRecurso(); // Pide el segundo dato necesario
-                    reservaDAO.borrar(idRecursoValidar, idBorrar); // Pasa los dos argumentos
+                case 3:
+                    int idReserva = view.pedirIdReserva();
+                    
+                    boolean borrado = reservaDAO.anular(idReserva);
+
+                    if (borrado) {
+                        view.mostrarMensaje("Reserva eliminada correctamente.");
+                    } else {
+                        view.mostrarMensaje("Error: No se pudo eliminar la reserva.");
+                    }
                     break;
-                }
 
                 case 0:
                     view.mostrarMensaje("Volviendo al Menú Principal...");
