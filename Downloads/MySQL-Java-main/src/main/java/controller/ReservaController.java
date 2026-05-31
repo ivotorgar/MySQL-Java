@@ -31,14 +31,10 @@ public class ReservaController {
                     String email = view.pedirEmailUsuario();
                     int idRecurso = view.pedirIdRecurso();
 
-                    // 1. En lugar de buscar solo los asignados, mostramos TODOS los horarios existentes
                     List<horario> todosLosHorarios = horarioDAO.listarTodos();
-
-                    // 2. Pedimos que elija cualquiera de los horarios del sistema
                     int idHorarioSeleccionado = view.pedirFranjaHoraria(todosLosHorarios);
 
                     if (idHorarioSeleccionado != -1) {
-                        // 3. AUTOMATIZACIÓN: Vinculamos el recurso y el horario en la tabla DISPONIBLEEN
                         DisponibleEnDAO dispDAO = new DisponibleEnDAO();
                         dispDAO.vincularSiNoExiste(idRecurso, idHorarioSeleccionado);
 
@@ -47,11 +43,16 @@ public class ReservaController {
                             horario h = horarioDAO.buscarPorId(idHorarioSeleccionado);
                             LocalDate fecha = view.pedirFechaReserva();
 
+                            String motivo = view.pedirMotivoReserva();
+                            if (motivo == null || motivo.trim().isEmpty()) {
+                                motivo = "Reserva sin motivo";
+                            }
+
                             Reserva nuevaReserva = new Reserva(idRecurso, 0, idUsuario, fecha,
-                                    h.getHoraInicio(), h.getHoraFin(), null, 1, "Reserva", "Sin observaciones");
+                                    h.getHoraInicio(), h.getHoraFin(), null, 1, motivo, "Sin observaciones");
 
                             if (reservaDAO.insertar(nuevaReserva)) {
-                                view.mostrarMensaje("✅ Reserva realizada y recurso vinculado automáticamente.");
+                                view.mostrarMensaje("✅ Reserva realizada con éxito.");
                             }
                         }
                     }
@@ -70,7 +71,7 @@ public class ReservaController {
                 default:
                     view.mostrarMensaje("❌ Opción no válida.");
                     break;
+                }
             }
         }
     }
-}

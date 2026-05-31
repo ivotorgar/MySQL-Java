@@ -18,16 +18,25 @@ public class HorarioDAO {
      * Utiliza parámetros (?) para garantizar la seguridad de la consulta SQL.
      */
 
-    public void insertar(int idRecurso, String diaSemana, java.sql.Time horaInicio, java.sql.Time horaFin) {
+    public void insertar(Integer idRecurso, String diaSemana, java.sql.Time horaInicio, java.sql.Time horaFin) {
         String sql = "INSERT INTO horario (id_recurso, dia_semana, hora_inicio, hora_fin) VALUES (?, ?, ?, ?)";
+
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, idRecurso);
+
+            if (idRecurso == null) {
+                ps.setNull(1, java.sql.Types.INTEGER);
+            } else {
+                ps.setInt(1, idRecurso);
+            }
+
             ps.setString(2, diaSemana);
             ps.setTime(3, horaInicio);
             ps.setTime(4, horaFin);
+
             ps.executeUpdate();
-            System.out.println("✅ Horario asignado correctamente al recurso.");
+            System.out.println("✅ Horario registrado correctamente.");
+
         } catch (SQLException e) {
             System.out.println("Error al añadir horario: " + e.getMessage());
         }
@@ -84,10 +93,14 @@ public class HorarioDAO {
         try (Connection con = DBConnection.getConnection();
              Statement st = con.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
+
             while (rs.next()) {
+                int idRecursoDB = rs.getInt("id_recurso");
+                Integer idRecurso = rs.wasNull() ? null : idRecursoDB;
+
                 lista.add(new horario(
                         rs.getInt("id_horario"),
-                        rs.getInt("id_recurso"),
+                        idRecurso,
                         rs.getString("dia_semana"),
                         rs.getTime("hora_inicio"),
                         rs.getTime("hora_fin")

@@ -39,8 +39,6 @@ public class HorarioView {
 
     public String[] pedirDatosHorario() {
         System.out.println("\n--- REGISTRAR NUEVO HORARIO ---");
-        System.out.print("ID del recurso asociado: ");
-        String idRecurso = sc.nextLine();
         System.out.print("Día de la semana (ej: Lunes): ");
         String dia = sc.nextLine();
         System.out.print("Hora inicio (HH:MM:SS): ");
@@ -48,7 +46,7 @@ public class HorarioView {
         System.out.print("Hora fin (HH:MM:SS): ");
         String horaF = sc.nextLine();
 
-        return new String[]{idRecurso, dia, horaI, horaF};
+        return new String[]{dia, horaI, horaF};
     }
 
     public int pedirIdHorario() {

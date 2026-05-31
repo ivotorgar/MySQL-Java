@@ -32,17 +32,16 @@ public class HorarioController {
                 case 2: // Insertar
                     String[] datos = view.pedirDatosHorario();
                     try {
-                        int idRecurso = Integer.parseInt(datos[0].trim());
+                        // datos[0] es el día, datos[1] es hora inicio, datos[2] es hora fin
+                        String dia = datos[0].trim();
+                        java.sql.Time hInicio = java.sql.Time.valueOf(datos[1].trim());
+                        java.sql.Time hFin = java.sql.Time.valueOf(datos[2].trim());
 
-                        java.sql.Time hInicio = java.sql.Time.valueOf(datos[2].trim());
-                        java.sql.Time hFin = java.sql.Time.valueOf(datos[3].trim());
-
-                        horarioDAO.insertar(idRecurso, datos[1], hInicio, hFin);
+                        // Pasamos null como primer argumento (el ID del recurso)
+                        horarioDAO.insertar(null, dia, hInicio, hFin);
                         view.mostrarMensaje("✅ Horario registrado con éxito.");
-                    } catch (NumberFormatException e) {
-                        view.mostrarMensaje("Error: El ID debe ser un número.");
                     } catch (IllegalArgumentException e) {
-                        view.mostrarMensaje("Error: Formato de hora inválido. Asegúrate de usar HH:MM:SS (ej: 12:00:00).");
+                        view.mostrarMensaje("Error: Formato de hora inválido (HH:MM:SS).");
                     }
                     break;
                 case 3: // Acción: Borrar

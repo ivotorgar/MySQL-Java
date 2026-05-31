@@ -99,6 +99,11 @@ public class ReservaView {
         return -1;
     }
 
+    public String pedirMotivoReserva() {
+        System.out.print("Introduce el motivo de la reserva: ");
+        return sc.nextLine().trim();
+    }
+
     public LocalDate pedirFechaReserva() {
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         while (true) {
