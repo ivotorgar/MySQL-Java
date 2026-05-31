@@ -39,17 +39,17 @@ public class ReservaDAO {
     }
 
 
-    public void borrar(int idRecurso, int idReservaLocal) {
-        String sql = "DELETE FROM reserva WHERE id_recurso = ? AND id_reserva_local = ?";
+     public boolean anular(int idReservaLocal) {
+        String sql = "DELETE FROM reserva WHERE id_reserva_local = ?";
         try (Connection con = DBConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, idRecurso);
-            ps.setInt(2, idReservaLocal);
+
+            ps.setInt(1, idReservaLocal);
             int filas = ps.executeUpdate();
-            if (filas > 0) System.out.println("Reserva eliminada.");
-            else System.out.println("No se encontró la reserva.");
+            return filas > 0;
         } catch (SQLException e) {
             System.out.println("Error al borrar: " + e.getMessage());
+            return false;
         }
     }
 
